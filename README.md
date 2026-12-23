@@ -13,6 +13,28 @@ preset collection (OpenSpec 2.4+). Plan: ergodicsystems/hq#434.
   `spec-driven` (`openspec schema fork spec-driven <name>` in a scratch project) and
   carry over what changed. `openspec preset add` validates the schema when it links.
 
+## How a change moves through the preset
+
+```mermaid
+flowchart LR
+  P[proposal.md] --> G[glossary.md]
+  G --> S["specs/(capability)/spec.md"]
+  G --> D["design.md<br/>(Overview + diagram)"]
+  S --> T[tasks.md]
+  D --> T
+  T --> I[Implement in a PR]
+  I --> M{{fleet-glossary-merge}}
+  M --> C{{fleet-archive-check}}
+  C --> A["archive:<br/>specs/ and capability glossaries updated"]
+  O{{fleet-overlap-check}} -.before create.-> P
+```
+
+Boxes are the artifacts `openspec` asks for, in dependency order. Hexagons are the
+lifecycle actions, which are agent instructions, not checks: the overlap check runs
+before a change is created, and the glossary merge then the archive check run before
+archive. `design.md` is written only when there is a real choice to record, and opens
+with an Overview that a reviewer can read on its own.
+
 ## Glossary
 
 Domain words are defined once, in a glossary, and used everywhere else. Three places:

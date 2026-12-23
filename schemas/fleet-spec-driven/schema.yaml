@@ -270,6 +270,15 @@ artifacts:
       - Ambiguity that benefits from technical decisions before coding
 
       Sections:
+      - **Overview** (first, always): the design in three to five sentences, for
+        a reviewer who reads nothing else. When the change has two or more parts
+        that interact (components, services, stacks, actors or states), follow it
+        with one Mermaid diagram in a ```mermaid block: a `flowchart` for how the
+        parts connect, a `sequenceDiagram` for an order of calls, or a
+        `stateDiagram-v2` for a lifecycle. Keep it to about 12 nodes, label nodes
+        with this change's glossary terms, and show what the change adds or
+        alters (for example with a `classDef` for new parts). Skip the diagram
+        for a change with a single moving part; never draw one just to have one.
       - **Context**: Only the current state and constraints needed to explain the approach. Reference the proposal for motivation instead of restating it (e.g., "See proposal.md - Why").
       - **Goals / Non-Goals**: What this design achieves and explicitly excludes. Don't restate the proposal's scope - add only design-level boundaries.
       - **Decisions**: Key technical choices with rationale (why X over Y?). Include alternatives considered for each decision.
