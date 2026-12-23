@@ -2,16 +2,8 @@
 
 ## Overview
 
-<!-- Three to five sentences: the design, for a reviewer who reads nothing else.
-     If two or more parts interact, add one Mermaid diagram (about 12 nodes at
-     most) using this change's glossary terms; delete it for a single moving part. -->
-
-```mermaid
-flowchart LR
-  A[Existing part] --> B[Part this change adds]
-  classDef new stroke-width:3px
-  class B new
-```
+<!-- Two or three sentences of prose: the design, for a reviewer who reads
+     nothing else. No diagram here; the architecture diagram is in proposal.md. -->
 
 ## Context
 

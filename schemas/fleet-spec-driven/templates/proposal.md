@@ -4,6 +4,23 @@
 
 <!-- Explain the motivation for this change. What problem does this solve? Why now? -->
 
+## At a glance
+
+<!-- One high-level Mermaid diagram of the architecture or flow this change
+     touches (about 12 nodes, glossary terms as labels), plus one caption line.
+     What and where, not how: capabilities, systems and actors, never modules,
+     functions or tables.
+     Delete this section for a change with a single moving part. -->
+
+```mermaid
+flowchart LR
+  A[Existing part] --> B[Part this change adds]
+  classDef new stroke-width:3px
+  class B new
+```
+
+<!-- Caption: what the diagram shows, and what the highlighted parts are. -->
+
 ## What Changes
 
 <!-- Describe what will change. Be specific about new capabilities, modifications, or removals. -->
