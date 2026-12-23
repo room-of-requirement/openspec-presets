@@ -47,10 +47,11 @@ thing is, `_Avoid_:` aliases. Upstream names the root file `GLOSSARY.md`; some r
 still use `CONTEXT.md`. This preset reads either (garden#3842 tracks the preference
 for `GLOSSARY.md`).
 
-**Not linked yet.** Linking needs every machine and CI job that touches a repo on
-OpenSpec 2.4 or later: older versions ignore a preset link without a warning. It also
-needs a spike on how the Nix-sandboxed `openspec-validate` checks read a private
-preset (no network, no git credentials).
+**Public on purpose.** The collection holds shared rules only, no secrets. Public means
+CI runners, hosts and Kueue jobs need no credential to fetch it. Every repo that links it
+must use OpenSpec 2.4 or later, because older versions ignore a preset link without a
+warning. jackpkgs' `flakeModules.openspec` enforces that floor, and seeds this collection
+from a flake input so the Nix-sandboxed check runs offline.
 
 Changing a preset changes what agents do, and `auto` actions run without asking.
 Review changes here like code. A repo picks up a new version only through its own
