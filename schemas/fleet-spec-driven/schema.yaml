@@ -14,6 +14,19 @@ artifacts:
 
       Sections:
       - **Why**: 1-2 sentences on the problem or opportunity. What problem does this solve? Why now?
+      - **At a glance**: one high-level Mermaid diagram of the architecture or
+        flow the change touches, in a ```mermaid block, when the change has two or
+        more parts that interact (components, services, stacks, actors). A
+        `flowchart` by default; a `sequenceDiagram` only when the order of calls
+        is the point. About 12 nodes at most, labelled with glossary terms, with
+        a `classDef` marking what the change adds or alters. One caption line
+        under it. It shows WHAT changes and WHERE, not how it is built, so it
+        respects the proposal's "why, not how" rule: draw capabilities, systems,
+        stacks and actors and the observable flow between them; never modules,
+        functions, tables, libraries or internal build steps (those are design.md
+        prose). Test: if the implementation could change while the picture stays
+        true, it belongs here. Omit the section
+        for a change with a single moving part; never draw one just to have one.
       - **What Changes**: Bullet list of changes. Be specific about new capabilities, modifications, or removals. Mark breaking changes with **BREAKING**.
       - **Capabilities**: Identify which specs will be created or modified:
         - **New Capabilities**: List capabilities being introduced. Each becomes a new `specs/<capability-path>/spec.md`. Name each capability for a durable system behavior (for example, `user-auth`), not the work in this change (for example, `add-login-endpoint`). Choose a cohesive boundary that can own related requirements as the system evolves; avoid broad catch-all capabilities. Use kebab-case for path segments you introduce (e.g., `user-auth` or `identity/user-auth`) and follow the project's existing spec organization.
@@ -270,15 +283,12 @@ artifacts:
       - Ambiguity that benefits from technical decisions before coding
 
       Sections:
-      - **Overview** (first, always): the design in three to five sentences, for
-        a reviewer who reads nothing else. When the change has two or more parts
-        that interact (components, services, stacks, actors or states), follow it
-        with one Mermaid diagram in a ```mermaid block: a `flowchart` for how the
-        parts connect, a `sequenceDiagram` for an order of calls, or a
-        `stateDiagram-v2` for a lifecycle. Keep it to about 12 nodes, label nodes
-        with this change's glossary terms, and show what the change adds or
-        alters (for example with a `classDef` for new parts). Skip the diagram
-        for a change with a single moving part; never draw one just to have one.
+      - **Overview** (first, always): the design in two or three sentences of
+        prose, for a reviewer who reads nothing else. No diagram here or anywhere
+        in design.md: the architecture diagram belongs in proposal.md's
+        "At a glance". Explain decisions and implementation in prose, the way the
+        repo's ADRs are written (context, options weighed, decision,
+        consequences).
       - **Context**: Only the current state and constraints needed to explain the approach. Reference the proposal for motivation instead of restating it (e.g., "See proposal.md - Why").
       - **Goals / Non-Goals**: What this design achieves and explicitly excludes. Don't restate the proposal's scope - add only design-level boundaries.
       - **Decisions**: Key technical choices with rationale (why X over Y?). Include alternatives considered for each decision.
