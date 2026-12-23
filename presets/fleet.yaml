@@ -1,7 +1,7 @@
 # The OpenSpec setup every enrolled repo follows (ergodicsystems/hq#434).
 # A change gets this preset's context, rules and lifecycle actions, then the
 # repo's own openspec/config.yaml. Keep repo-specific rules in the repo.
-schema: spec-driven
+schema: fleet-spec-driven
 context: |
   Fleet spec-driven development (ergodicsystems/hq#434). Behaviour goes in
   specs, reasons for costly choices in ADRs, priority and ownership in GitHub
@@ -9,6 +9,10 @@ context: |
   A spec states what the system must do, not what is deployed or how it is
   built. A passing `openspec validate` checks format only; it says nothing
   about whether the code conforms.
+  Domain words are defined once, in a glossary, never in a spec: a change's
+  glossary.md at the change root lists the terms it adds, changes or retires,
+  and archive merges them into each capability's glossary.md (a term several
+  capabilities share goes in the repo's root glossary).
   Recovering behaviour nobody wrote down: tie every requirement to the code
   that enforces it and a test that pins it, have a person ratify it, and leave
   a suspected defect or gap out of the requirements. Record it as an open
@@ -17,8 +21,12 @@ rules:
   proposal:
     - Keep it to about one page.
     - Link the originating GitHub issue.
+  glossary:
+    - Use the repo's existing words; reuse a term before coining a synonym.
+    - Define a term once. Link it from anywhere else, never redefine it.
   specs:
     - State observable behaviour, not tables, functions or libraries.
+    - Use the words in glossary.md; never define a term in a spec.
     - Keep at most one open change per requirement.
   design:
     - Write one only when there is a real choice or evidence to record.
@@ -37,6 +45,33 @@ lifecycle:
         List the open changes under openspec/changes/ (not archive/).
         If one already adds, modifies, removes or renames a requirement this
         change would touch, stop and name it: one open change per requirement.
+    fleet-glossary-merge:
+      title: Merge the change's glossary into the capability glossaries
+      instructions: |
+        Run before archiving: archive copies the delta specs into the main
+        specs but knows nothing about glossary.md, so the terms would be lost.
+        Read glossary.md at the root of the change. If it is missing and the
+        change's .openspec.yaml has no "preset:" line, the change predates the
+        preset: change nothing and go on. If it is missing otherwise, stop and
+        say so.
+        If it holds only "No new or changed terms.", change nothing and go on.
+        Otherwise, for each "## <capability>" section, apply it to
+        openspec/specs/<capability>/glossary.md (beside spec.md), creating the
+        file with a "# <capability> glossary" heading if it does not exist:
+        - Added: append each term. If the name or an _Avoid_ alias is already
+          defined in any glossary (the capability's, another capability's, or
+          the root GLOSSARY.md / CONTEXT.md), that is a conflict.
+        - Changed: replace the existing entry of that name in place. If no such
+          entry exists, that is a conflict.
+        - Retired: remove the entry. If no such entry exists, that is a
+          conflict.
+        A "## shared" section applies the same way to the repo's root glossary
+        (GLOSSARY.md or CONTEXT.md, whichever exists; create GLOSSARY.md if
+        neither does).
+        On any conflict, change nothing, report each one (term, where it is
+        already defined) and stop without archiving. Never silently redefine a
+        term. Otherwise keep each file's entries in their existing order, and
+        report which files you changed. Do not copy glossary.md into specs/.
     fleet-archive-check:
       title: Check the change is built before archiving
       instructions: |
@@ -47,10 +82,14 @@ lifecycle:
         - this archive is in the pull request that implements the change, or the
           change is a recovered baseline with no behaviour change;
         - every scenario has a test that asserts it, named in the pull request
-          body or, for a recovered baseline, in design.md's evidence table.
+          body or, for a recovered baseline, in design.md's evidence table;
+        - the change's glossary terms are merged into the capability glossaries.
   triggers:
     - on: change.create.before
       action: fleet-overlap-check
+      mode: auto
+    - on: change.archive.before
+      action: fleet-glossary-merge
       mode: auto
     - on: change.archive.before
       action: fleet-archive-check
