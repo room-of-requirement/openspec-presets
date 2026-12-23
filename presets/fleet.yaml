@@ -1,0 +1,57 @@
+# The OpenSpec setup every enrolled repo follows (ergodicsystems/hq#434).
+# A change gets this preset's context, rules and lifecycle actions, then the
+# repo's own openspec/config.yaml. Keep repo-specific rules in the repo.
+schema: spec-driven
+context: |
+  Fleet spec-driven development (ergodicsystems/hq#434). Behaviour goes in
+  specs, reasons for costly choices in ADRs, priority and ownership in GitHub
+  issues. Link between them; do not restate.
+  A spec states what the system must do, not what is deployed or how it is
+  built. A passing `openspec validate` checks format only; it says nothing
+  about whether the code conforms.
+  Recovering behaviour nobody wrote down: tie every requirement to the code
+  that enforces it and a test that pins it, have a person ratify it, and leave
+  a suspected defect or gap out of the requirements. Record it as an open
+  question in design.md or as an issue.
+rules:
+  proposal:
+    - Keep it to about one page.
+    - Link the originating GitHub issue.
+  specs:
+    - State observable behaviour, not tables, functions or libraries.
+    - Keep at most one open change per requirement.
+  design:
+    - Write one only when there is a real choice or evidence to record.
+    - Put a choice that is costly to reverse in an ADR and link it.
+  tasks:
+    - Resolve open questions that would change a requirement before writing tasks.
+    - >-
+      Archive a change only in the pull request that implements its behaviour,
+      with tests for its scenarios. A recovered baseline cites the existing
+      tests instead.
+lifecycle:
+  actions:
+    fleet-overlap-check:
+      title: Check for an open change on the same requirement
+      instructions: |
+        List the open changes under openspec/changes/ (not archive/).
+        If one already adds, modifies, removes or renames a requirement this
+        change would touch, stop and name it: one open change per requirement.
+    fleet-archive-check:
+      title: Check the change is built before archiving
+      instructions: |
+        Archiving publishes the change's requirements as true; the CLI does not
+        check that anything was built.
+        Stop and say why, without archiving, unless all of these hold:
+        - every task in tasks.md is checked;
+        - this archive is in the pull request that implements the change, or the
+          change is a recovered baseline with no behaviour change;
+        - every scenario has a test that asserts it, named in the pull request
+          body or, for a recovered baseline, in design.md's evidence table.
+  triggers:
+    - on: change.create.before
+      action: fleet-overlap-check
+      mode: auto
+    - on: change.archive.before
+      action: fleet-archive-check
+      mode: auto
