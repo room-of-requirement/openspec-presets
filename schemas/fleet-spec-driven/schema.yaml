@@ -254,6 +254,13 @@ artifacts:
       3. Paste under `## MODIFIED Requirements` and edit to reflect new behavior
       4. Ensure header text matches exactly (whitespace-insensitive)
 
+      Retiring a requirement the change makes false: MODIFIED must keep every
+      scenario the current spec has, and validation refuses a block that drops
+      one. So when a scenario or the requirement itself stops being true, put
+      the old requirement under REMOVED (with **Reason** and **Migration**, the
+      migration naming its successor) and write what is true now under ADDED
+      with a new name.
+
       Common pitfall: Using MODIFIED with partial content loses detail at archive time.
       If adding new concerns without changing existing behavior, use ADDED instead.
 
@@ -356,6 +363,10 @@ artifacts:
       - Group related tracked tasks under ## numbered headings
       - Each tracked task MUST be a checkbox: `- [ ] X.Y Task description`
       - Tasks should be small enough to complete in one session
+      - Only list work that can be finished before the change is archived:
+        archive needs every box ticked. Checks that need the archived tree (the
+        final validation or gate at the pull request's head) go in the pull
+        request's test plan, not here.
       - Order tasks by dependency (what must be done first?)
       - Track implementation and verification work that can be completed before
         archive. If the requested workflow includes archive or work that requires

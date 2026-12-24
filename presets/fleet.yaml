@@ -86,7 +86,8 @@ lifecycle:
         Archiving publishes the change's requirements as true; the CLI does not
         check that anything was built.
         Stop and say why, without archiving, unless all of these hold:
-        - every task in tasks.md is checked;
+        - every task in tasks.md is checked (a check that can only run on the
+          archived tree belongs in the pull request's test plan, not in tasks.md);
         - this archive is in the pull request that implements the change, or the
           change is a recovered baseline with no behaviour change;
         - every scenario has a test that asserts it, named in the pull request
