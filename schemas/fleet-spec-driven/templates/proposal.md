@@ -4,22 +4,16 @@
 
 <!-- Explain the motivation for this change. What problem does this solve? Why now? -->
 
-## At a glance
+## Story
 
-<!-- One high-level Mermaid diagram of the architecture or flow this change
-     touches (about 12 nodes, glossary terms as labels), plus one caption line.
-     What and where, not how: capabilities, systems and actors, never modules,
-     functions or tables.
-     Delete this section for a change with a single moving part. -->
+<!-- Narrative prose: who is involved, what happens to them today, and what they
+     will be able to do or rely on after this change. A few short paragraphs.
+     User-story lines are welcome: "As a <who>, I want <what>, so that <why>."
+     Actors and outcomes only, never how it is built.
 
-```mermaid
-flowchart LR
-  A[Existing part] --> B[Part this change adds]
-  classDef new stroke-width:3px
-  class B new
-```
-
-<!-- Caption: what the diagram shows, and what the highlighted parts are. -->
+     Diagrams are optional. Where one helps, put a SMALL Mermaid diagram (about
+     3 to 6 nodes, one part of the story) right beside the paragraph it
+     illustrates. Several small diagrams beat one large one. -->
 
 ## What Changes
 
