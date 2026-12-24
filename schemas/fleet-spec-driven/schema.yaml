@@ -14,19 +14,22 @@ artifacts:
 
       Sections:
       - **Why**: 1-2 sentences on the problem or opportunity. What problem does this solve? Why now?
-      - **At a glance**: one high-level Mermaid diagram of the architecture or
-        flow the change touches, in a ```mermaid block, when the change has two or
-        more parts that interact (components, services, stacks, actors). A
-        `flowchart` by default; a `sequenceDiagram` only when the order of calls
-        is the point. About 12 nodes at most, labelled with glossary terms, with
-        a `classDef` marking what the change adds or alters. One caption line
-        under it. It shows WHAT changes and WHERE, not how it is built, so it
-        respects the proposal's "why, not how" rule: draw capabilities, systems,
-        stacks and actors and the observable flow between them; never modules,
-        functions, tables, libraries or internal build steps (those are design.md
-        prose). Test: if the implementation could change while the picture stays
-        true, it belongs here. Omit the section
-        for a change with a single moving part; never draw one just to have one.
+      - **Story**: the heart of the proposal, as narrative prose. Tell it from
+        the point of view of the people and systems involved: who they are, what
+        happens to them today, and what they will be able to do or rely on after
+        the change. A few short paragraphs. User-story lines are welcome where
+        they fit ("As an operator, I want ..., so that ..."). It is about actors
+        and outcomes, never about how the change is built, so it keeps the
+        proposal's "why, not how" rule. Use the glossary's terms once glossary.md
+        exists; revisit the wording then.
+        Diagrams are optional and small. Add a Mermaid diagram only where it
+        makes a part easier to follow than the sentence beside it. Prefer several
+        small diagrams, each next to the paragraph it illustrates and each
+        showing one part (about 3 to 6 nodes), over one large diagram of
+        everything: a large diagram overwhelms. Label nodes with glossary terms.
+        Show what and where (capabilities, services, stacks, actors and the
+        observable flow between them), never modules, functions, tables or build
+        steps.
       - **What Changes**: Bullet list of changes. Be specific about new capabilities, modifications, or removals. Mark breaking changes with **BREAKING**.
       - **Capabilities**: Identify which specs will be created or modified:
         - **New Capabilities**: List capabilities being introduced. Each becomes a new `specs/<capability-path>/spec.md`. Name each capability for a durable system behavior (for example, `user-auth`), not the work in this change (for example, `add-login-endpoint`). Choose a cohesive boundary that can own related requirements as the system evolves; avoid broad catch-all capabilities. Use kebab-case for path segments you introduce (e.g., `user-auth` or `identity/user-auth`) and follow the project's existing spec organization.
@@ -211,13 +214,31 @@ artifacts:
       - Every scenario MUST have a WHEN/GIVEN step (its trigger) and a THEN step (its outcome). A scenario with only AND lines or plain prose still counts as a scenario, but `openspec validate` flags it as a warning: normal validation still passes, but `openspec validate --strict` fails on it.
       - Keep each requirement's description (the text between `### Requirement:` and its first scenario) to 500 characters or fewer. `openspec validate` flags longer descriptions in ADDED requirements and in the main spec. This is a warning: normal validation still passes, but `openspec validate --strict` fails on it. When writing a new requirement, state one behavior per requirement: move examples and edge cases into scenarios, and split a requirement that covers several behaviors into separate `### Requirement:` blocks, each with its own scenarios. Under MODIFIED, keep the existing requirement block whole; never split, trim or rewrite existing text just to meet the length. Split an existing long requirement only when the user asks for it, in a change made for that purpose: under MODIFIED, keep its header and every scenario and cut its description down to one behavior without changing its meaning, then add each behavior you removed as its own ADDED requirement with its own scenarios.
 
-      New capabilities only: the delta spec's first section is `## Purpose` -
-      one or two sentences (50+ characters, or `openspec validate --strict`
-      reports it as too brief) describing what the capability is for. Archive
+      New capabilities only: the delta spec's first section is `## Purpose`.
+      Write it as the capability's standing story, not a one-line label: what
+      the capability is for, who relies on it and what they can count on, in two
+      to four short paragraphs of narrative prose (user-story lines are welcome).
+      It is the proposal's Story restated as what is true once the change is
+      built, and it is the first thing every later reader and agent sees
+      (`openspec show` returns it as the overview), so no proposal or history is
+      needed to understand it. Keep it about behaviour and people, never
+      implementation. (50+ characters, or `openspec validate --strict` reports
+      it as too brief; a long Purpose with diagrams passes.)
+      Diagrams are optional and small. Add a Mermaid diagram only where it
+      makes a part easier to follow than the sentence beside it. Prefer several
+      small diagrams, each next to the paragraph it illustrates and each
+      showing one part (about 3 to 6 nodes), over one large diagram of
+      everything: a large diagram overwhelms. Label nodes with glossary terms.
+      Show what and where (capabilities, services, stacks, actors and the
+      observable flow between them), never modules, functions, tables or build
+      steps.
+      Archive
       copies it into the main spec it creates; without it the new main spec is
       left with a `TBD ... Update Purpose after archive` placeholder to fill in
       by hand. Do NOT add `## Purpose` to a delta for an existing capability -
-      that spec already has one and the delta's is ignored. To change an
+      that spec already has one and the delta's is ignored. When a change alters
+      what an existing capability is for or who relies on it, its story has
+      changed: update that Purpose in the same pull request. To change an
       existing capability's Purpose - including a leftover `TBD` placeholder -
       edit `<planningHome.root>/openspec/specs/<capability-path>/spec.md`
       directly. `planningHome.root` comes from the `openspec instructions ...
@@ -285,8 +306,8 @@ artifacts:
       Sections:
       - **Overview** (first, always): the design in two or three sentences of
         prose, for a reviewer who reads nothing else. No diagram here or anywhere
-        in design.md: the architecture diagram belongs in proposal.md's
-        "At a glance". Explain decisions and implementation in prose, the way the
+        in design.md: small diagrams belong beside the proposal's Story and
+        the spec's Purpose. Explain decisions and implementation in prose, the way the
         repo's ADRs are written (context, options weighed, decision,
         consequences).
       - **Context**: Only the current state and constraints needed to explain the approach. Reference the proposal for motivation instead of restating it (e.g., "See proposal.md - Why").

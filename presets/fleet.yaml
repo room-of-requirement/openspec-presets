@@ -21,11 +21,19 @@ rules:
   proposal:
     - Keep it to about one page.
     - Link the originating GitHub issue.
+    - >-
+      Lead with the Story: narrative prose about who is involved and what
+      changes for them. Diagrams are optional, small (3 to 6 nodes) and sit
+      beside the paragraph they illustrate; several small ones, never one
+      large one.
   glossary:
     - Use the repo's existing words; reuse a term before coining a synonym.
     - Define a term once. Link it from anywhere else, never redefine it.
   specs:
     - State observable behaviour, not tables, functions or libraries.
+    - >-
+      A capability's Purpose is its standing story (what it is for, who
+      relies on it), in narrative prose, kept true as the capability changes.
     - Use the words in glossary.md; never define a term in a spec.
     - Keep at most one open change per requirement.
   design:
@@ -84,6 +92,10 @@ lifecycle:
         - every scenario has a test that asserts it, named in the pull request
           body or, for a recovered baseline, in design.md's evidence table;
         - the change's glossary terms are merged into the capability glossaries.
+        - each new capability's delta has a narrative Purpose, and each existing
+          capability whose story this change alters has its main spec's Purpose
+          updated in this pull request (archive ignores a delta's Purpose for
+          an existing capability).
   triggers:
     - on: change.create.before
       action: fleet-overlap-check
