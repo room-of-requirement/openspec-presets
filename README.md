@@ -17,7 +17,7 @@ preset collection (OpenSpec 2.4+). Plan: ergodicsystems/hq#434.
 
 ```mermaid
 flowchart LR
-  P["proposal.md<br/>(Story)"] --> G[glossary.md]
+  P["proposal.md<br/>(Story, Example)"] --> G[glossary.md]
   G --> S["specs/(capability)/spec.md"]
   G --> D["design.md<br/>(prose Overview)"]
   S --> T[tasks.md]
@@ -33,7 +33,10 @@ Boxes are the artifacts `openspec` asks for, in dependency order. Hexagons are t
 lifecycle actions, which are agent instructions, not checks: the overlap check runs
 before a change is created, and the glossary merge then the archive check run before
 archive. `proposal.md` leads with a **Story**: narrative prose about who is involved and
-what changes for them. Each capability's `## Purpose` in `spec.md` is the standing version
+what changes for them. An **Example** follows it: one concrete use, what someone does
+and what they see back, to ground the designer, the reader and the implementers. It
+labels made-up values as made up and adds no requirements; those stay in specs. A change
+with nothing observable to show (rare) says so in one line. Each capability's `## Purpose` in `spec.md` is the standing version
 of that story, since the proposal is archived and not read again. Diagrams are optional and
 small: several 3-to-6-node diagrams beside the paragraphs they illustrate, never one large
 one. `design.md` is

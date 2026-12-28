@@ -15,6 +15,14 @@
      3 to 6 nodes, one part of the story) right beside the paragraph it
      illustrates. Several small diagrams beat one large one. -->
 
+## Example
+
+<!-- One concrete use: what someone does and what they see back. For a command,
+     the invocation and its output; for a service or operational change, the
+     request or event and the observable result. Label made-up values as made up.
+     It illustrates and adds no requirements; those stay in specs. If there is
+     nothing observable to show (rare), say so in one line. -->
+
 ## What Changes
 
 <!-- Describe what will change. Be specific about new capabilities, modifications, or removals. -->

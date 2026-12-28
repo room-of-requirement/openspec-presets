@@ -26,6 +26,10 @@ rules:
       changes for them. Diagrams are optional, small (3 to 6 nodes) and sit
       beside the paragraph they illustrate; several small ones, never one
       large one.
+    - >-
+      Follow the Story with an Example: one concrete use, what someone does and
+      what they see back. Label made-up values as made up. It illustrates; it
+      adds no requirements.
   glossary:
     - Use the repo's existing words; reuse a term before coining a synonym.
     - Define a term once. Link it from anywhere else, never redefine it.
